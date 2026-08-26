@@ -9,6 +9,12 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <% flash.each do |type, message| %>
+  <div style="background-color: yellow; padding: 10px; margin-bottom: 10px;">
+    <%= message %>
+  </div>
+<% end %>
+   
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
@@ -24,6 +30,11 @@
   </head>
 
   <body>
+    <% flash.each do |type, message| %>
+      <div style="background-color: yellow; border: 2px solid black; padding: 10px; margin: 10px;">
+        <h2>📢 LOUDSPEAKER: <%= message %></h2>
+      </div>
+    <% end %>
     <%= yield %>
   </body>
 </html>

@@ -1,0 +1,14 @@
+<h1>All Kittens</h1>
+
+<ul>
+  <% @kittens.each do |kitten| %>
+    <li>
+      <strong><%= kitten.name %></strong>
+      (<%= link_to "View", kitten %> | 
+      <%= link_to "Edit", edit_kitten_path(kitten) %> | 
+      <%= link_to "Delete", kitten, data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to say goodbye?" } %>)
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "Add a New Kitten", new_kitten_path %>
